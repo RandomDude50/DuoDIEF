@@ -1,4 +1,4 @@
-/* QuizDuel client: vanilla JS, SPA a viste con Socket.IO */
+/* DuoDIEF client: vanilla JS, SPA a viste con Socket.IO */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LETTERS = ['A', 'B', 'C', 'D'];

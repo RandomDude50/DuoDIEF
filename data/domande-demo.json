@@ -1,0 +1,446 @@
+[
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Quale affermazione su let e const è corretta?",
+    "options": [
+      "Una variabile dichiarata con let può essere riassegnata.",
+      "Una variabile dichiarata con var ha visibilità limitata al blocco { } in cui è dichiarata, come let.",
+      "Una variabile dichiarata con let o const può essere ridichiarata nello stesso scope.",
+      "Una variabile dichiarata con const può essere riassegnata una sola volta."
+    ],
+    "correctIndex": 0,
+    "explanation": "let può essere riassegnata. const non può essere riassegnata né ridichiarata nello stesso scope. var ha scope di funzione, non di blocco."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Data la dichiarazione const voti = '18,24,30'.split(','), quale affermazione è FALSA?",
+    "options": [
+      "voti è un array",
+      "il valore di voti è [18, 24, 30]",
+      "se poi eseguo voti.push('46'), il valore di voti diventa ['18', '24', '30', '46']",
+      "se poi eseguo voti.pop(), il valore di voti diventa ['18', '24']"
+    ],
+    "correctIndex": 1,
+    "explanation": "split(',') restituisce un array di stringhe: ['18', '24', '30'], non di numeri. Le altre affermazioni sono vere."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Qual è il modo standard per associare un gestore a un evento in JavaScript?",
+    "options": [
+      "Tramite il metodo addEventListener()",
+      "Tramite preventDefault(), che associa una funzione all'evento e ne avvia la gestione",
+      "Usando solo lo stile CSS dell'elemento",
+      "Tramite il metodo element.getEvent()"
+    ],
+    "correctIndex": 0,
+    "explanation": "addEventListener() registra uno o più listener sull'evento. Gli attributi HTML come onclick funzionano ma sono meno flessibili. preventDefault() blocca solo il comportamento predefinito e non associa gestori."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Quale istruzione modifica il testo visibile di un elemento DOM già selezionato?",
+    "options": [
+      "element.textContent = 'Media: 24'",
+      "element.setAttribute('value', 'Media: 24')",
+      "element.style.color = 'red'",
+      "element.src = 'Media: 24'"
+    ],
+    "correctIndex": 0,
+    "explanation": "textContent sostituisce il testo del nodo. style modifica il CSS, setAttribute('value') imposta un attributo di input, src riguarda le immagini."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "È meglio definire l'oggetto Statistics come una classe (class Statistics) o con una funzione costruttrice (function Statistics(grades))?",
+    "options": [
+      "Un oggetto in JavaScript può essere istanziato solo come class.",
+      "Meglio la funzione costruttrice perché più efficiente.",
+      "Sono entrambi approcci validi, la sintassi della classe è più moderna ed esplicita.",
+      "La keyword function può essere usata solo per i metodi."
+    ],
+    "correctIndex": 2,
+    "explanation": "Le classi sono zucchero sintattico sopra l'ereditarietà prototipale delle funzioni costruttrici: stessa funzionalità, sintassi più chiara."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "const btn = document.querySelector('#btn');\n\nbtn.addEventListener('click', () => { console.log('Primo'); });\n\nbtn.addEventListener('click', () => { console.log('Secondo'); });\n\nQuando si clicca una volta sul pulsante, cosa viene stampato?",
+    "options": [
+      "Soltanto 'Primo'.",
+      "Soltanto 'Secondo'.",
+      "Si verifica un errore perché non si possono associare due listener allo stesso evento.",
+      "Prima 'Primo', poi 'Secondo'."
+    ],
+    "correctIndex": 3,
+    "explanation": "addEventListener() consente più gestori per lo stesso evento, eseguiti nell'ordine di registrazione."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Quale affermazione su addEventListener('click', ...) è corretta?",
+    "options": [
+      "È utilizzabile soltanto con i pulsanti.",
+      "addEventListener('click', calcola()) esegue calcola solo quando si verifica il clic.",
+      "addEventListener('click', calcola) esegue calcola solo quando si verifica il clic.",
+      "Richiede di scrivere l'evento come 'Click' con la maiuscola."
+    ],
+    "correctIndex": 2,
+    "explanation": "Serve passare il riferimento alla funzione senza parentesi. Con calcola() la funzione verrebbe eseguita subito, al caricamento dello script."
+  },
+  {
+    "topic": "JavaScript Base, DOM ed Eventi",
+    "text": "Quale tra le seguenti validazioni NON si può fare con i soli attributi HTML5, senza JavaScript?",
+    "options": [
+      "Verificare che un indirizzo email abbia un formato valido.",
+      "Imporre che un campo numerico contenga un valore compreso tra un minimo e un massimo.",
+      "Verificare che un campo obbligatorio non sia vuoto.",
+      "Verificare che due campi password contengano esattamente lo stesso valore."
+    ],
+    "correctIndex": 3,
+    "explanation": "type='email', min/max e required coprono formato, intervallo e obbligatorietà. Il confronto tra due campi richiede JavaScript."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Che cos'è un modulo in Python?",
+    "options": [
+      "Un singolo file .py che raccoglie variabili, funzioni o classi.",
+      "Una cartella contenente necessariamente un file setup.py.",
+      "Un pacchetto scaricabile soltanto da PyPI.",
+      "Un ambiente virtuale creato con venv."
+    ],
+    "correctIndex": 0,
+    "explanation": "Un modulo è un file .py. Può essere eseguito con 'python nome.py' oppure con 'python -m nome', senza estensione."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale sintassi di importazione NON è valida in Python?",
+    "options": [
+      "import math as m",
+      "import json, random, math",
+      "from math import pi, log",
+      "include <math>"
+    ],
+    "correctIndex": 3,
+    "explanation": "include <...> è sintassi di C/C++. Le altre tre sono valide in Python."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Cosa succede quando si esegue un'istruzione import <nome_modulo> in Python?",
+    "options": [
+      "Viene importata soltanto la definizione delle funzioni, senza eseguire il codice.",
+      "Viene eseguito tutto il codice all'interno del modulo importato.",
+      "Viene creata automaticamente una cartella per l'ambiente virtuale.",
+      "Il modulo viene scaricato direttamente da PyPI."
+    ],
+    "correctIndex": 1,
+    "explanation": "Alla prima importazione Python esegue dall'inizio alla fine il file del modulo, per inizializzarne definizioni e istruzioni di primo livello."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "A cosa serve il blocco if __name__ == '__main__': all'interno di un modulo?",
+    "options": [
+      "Eseguire il codice solo quando il modulo è lanciato direttamente, non quando viene importato.",
+      "Verificare se la versione di Python installata è aggiornata.",
+      "Attivare automaticamente un ambiente virtuale.",
+      "Importare automaticamente tutte le funzioni del modulo."
+    ],
+    "correctIndex": 0,
+    "explanation": "__name__ vale '__main__' solo quando il file è avviato direttamente. Spesso si usa anche per piccoli test sugli oggetti del modulo."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Che cos'è PyPI (Python Package Index)?",
+    "options": [
+      "Un editor di testo avanzato specifico per Python.",
+      "Un deposito ufficiale e centralizzato di librerie open-source della community.",
+      "Il compilatore integrato nel sistema operativo per i file .whl.",
+      "Un comando che sostituisce le funzioni del modulo os."
+    ],
+    "correctIndex": 1,
+    "explanation": "PyPI è l'archivio ufficiale di pacchetti di terze parti per Python, da cui pip scarica e installa le librerie."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Dato il progetto:\nGame/\n|-- main.py\n|-- Sound/\n|   `-- play.py (contiene play_sound())\n`-- Image/\n    |-- __init__.py\n    `-- open.py (contiene open_image())\n\nQuali funzioni può importare main.py con Python 3.3 o successivo?",
+    "options": [
+      "Solo play_sound().",
+      "Sia play_sound() che open_image().",
+      "Solo open_image().",
+      "Nessuna delle due."
+    ],
+    "correctIndex": 1,
+    "explanation": "Da Python 3.3 i namespace package permettono di importare anche la cartella Sound, anche senza __init__.py. Image/__init__.py rende il pacchetto importabile pure nelle versioni precedenti."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale vantaggio offre pip insieme a PyPI?",
+    "options": [
+      "Risoluzione delle dipendenze: pip installa automaticamente anche le dipendenze del pacchetto.",
+      "Isolamento automatico: crea un ambiente virtuale separato per ogni pacchetto scaricato.",
+      "Compilazione nativa obbligatoria: ogni libreria va ricompilata a mano.",
+      "Funzionamento offline: i pacchetti restano disponibili senza connessione."
+    ],
+    "correctIndex": 0,
+    "explanation": "PyPI centralizza le librerie e pip ne risolve le dipendenze. Gli ambienti virtuali si creano a parte, con venv."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale comando attiva un ambiente virtuale su Linux o macOS?",
+    "options": [
+      "source <nome_ambiente>/bin/activate",
+      "python -m venv <nome_ambiente>",
+      "deactivate attiva l'ambiente virtuale su Windows.",
+      "pip activate <nome_ambiente>"
+    ],
+    "correctIndex": 0,
+    "explanation": "python -m venv crea l'ambiente, source .../bin/activate lo attiva su sistemi Unix-like, deactivate lo chiude su qualsiasi sistema."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale dipendenza usa Flask come motore di templating predefinito?",
+    "options": [
+      "Jinja2",
+      "SQLAlchemy",
+      "Mako",
+      "Django templates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flask è un micro-framework basato su Werkzeug per HTTP/WSGI e usa Jinja2 per i template. Non impone alcun database."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Data la rotta Flask @app.route('/user/<int:user_id>') con def user(user_id): ..., cosa succede quando un utente visita /user/103?",
+    "options": [
+      "Il parametro viene passato come stringa, ignorando il tipo indicato.",
+      "L'URL causa sempre un errore HTTP 404, perché contiene caratteri numerici.",
+      "La funzione user viene eseguita ricevendo user_id come intero (103).",
+      "La funzione richiede obbligatoriamente un form POST per elaborare l'ID."
+    ],
+    "correctIndex": 2,
+    "explanation": "Il convertitore <int:...> intercetta il segmento numerico dell'URL e passa alla funzione un int Python, non una stringa."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale tag collega una pagina figlia al template base, ad esempio base.html?",
+    "options": [
+      "{% import base.html %} all'interno del blocco body",
+      "<include src='base.html'>",
+      "{% block content %} ... {% endblock %}",
+      "{% extends 'base.html' %} all'inizio del file figlio"
+    ],
+    "correctIndex": 3,
+    "explanation": "extends collega il template padre. I tag block definiscono le sezioni che la pagina figlia può sovrascrivere."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "Quale parametro è valido per il decoratore @app.route()?",
+    "options": [
+      "database_connection='sqlite.db'",
+      "template_engine='Jinja2'",
+      "methods=['GET', 'POST'] per specificare i metodi HTTP consentiti",
+      "auth_required=True"
+    ],
+    "correctIndex": 2,
+    "explanation": "@app.route() accetta la regola URL come primo argomento e methods per i metodi HTTP. Gli altri non sono parametri nativi di Flask."
+  },
+  {
+    "topic": "Python, Ambienti Virtuali e Backend con Flask",
+    "text": "In Flask, come si legge il corpo JSON inviato dal client come dizionario Python?",
+    "options": [
+      "Usando json.loads()",
+      "Usando request.get_json()",
+      "Usando jsonify()",
+      "Usando request.form()"
+    ],
+    "correctIndex": 1,
+    "explanation": "request.get_json() legge il corpo della richiesta e converte il payload JSON nella corrispondente struttura Python."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Che cos'è AJAX?",
+    "options": [
+      "Una libreria JavaScript esterna.",
+      "Un pattern per lo scambio di dati con il server in background.",
+      "Un linguaggio di programmazione per il backend.",
+      "Un formato di dati alternativo a JSON."
+    ],
+    "correctIndex": 1,
+    "explanation": "AJAX (Asynchronous JavaScript and XML) permette alle pagine di comunicare con il server senza ricaricare l'intera interfaccia."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Quale caratteristica è tipica del modello classico 'Click, Wait, and Refresh'?",
+    "options": [
+      "È un modello asincrono.",
+      "Il browser continua a rispondere all'utente mentre attende il server.",
+      "L'intera pagina viene ricaricata ad ogni interazione.",
+      "Permette aggiornamenti parziali della sola parte di pagina interessata."
+    ],
+    "correctIndex": 2,
+    "explanation": "Nel modello classico ogni azione blocca l'interfaccia in attesa del server e sostituisce l'intero documento, rendendo la navigazione meno fluida."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Cosa significa che AJAX è asincrono?",
+    "options": [
+      "La richiesta viene inviata solo dopo che l'utente ha completato tutte le sue azioni.",
+      "Il server elabora la richiesta solo quando il browser è inattivo.",
+      "La richiesta viene gestita in background e l'utente può continuare a interagire con la pagina.",
+      "La pagina si blocca finché il server non risponde."
+    ],
+    "correctIndex": 2,
+    "explanation": "La comunicazione avviene in background, senza bloccare l'interfaccia utente."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Quale è un vantaggio tipico di AJAX?",
+    "options": [
+      "Esperienza utente fluida senza ricaricare la pagina.",
+      "Debug e manutenzione più semplici rispetto a un'applicazione tradizionale.",
+      "Attese del server quasi impercettibili.",
+      "Nessuna richiesta HTTP necessaria."
+    ],
+    "correctIndex": 0,
+    "explanation": "AJAX aggiorna parti della pagina senza ricaricarla, ma aumenta la complessità di gestione e di debug."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Quali sono i due metodi nativi fondamentali di JSON in JavaScript?",
+    "options": [
+      "JSON.toObject() e JSON.fromObject()",
+      "JSON.stringify() e JSON.parse()",
+      "JSON.encode() e JSON.decode()",
+      "JSON.serialize() e JSON.deserialize()"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.stringify() converte un valore JavaScript in una stringa JSON, JSON.parse() esegue l'operazione inversa."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Nella Fetch API, quando una Promise passa allo stato 'Rejected'?",
+    "options": [
+      "Quando il server risponde con un errore 404 (Not Found).",
+      "Quando il server risponde con un errore 500 (Server Error).",
+      "Solo in caso di errore di rete (es. offline, server non raggiungibile).",
+      "Quando la risposta JSON non è valida."
+    ],
+    "correctIndex": 2,
+    "explanation": "La Promise restituita da fetch() viene rigettata solo se la richiesta di rete non può essere completata. Gli errori HTTP come 404 o 500 la risolvono comunque."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Come si gestiscono correttamente gli errori HTTP come 404 o 500 con fetch()?",
+    "options": [
+      "Usando solo .catch().",
+      "Verificando la proprietà response.ok, true se lo status è tra 200 e 299.",
+      "Usando JSON.parse() sulla risposta per capire se contiene un errore.",
+      "Controllando solo che il corpo della risposta non sia vuoto."
+    ],
+    "correctIndex": 1,
+    "explanation": "fetch() non rigetta la Promise per errori HTTP: bisogna controllare esplicitamente response.ok prima di usare i dati."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Quale affermazione sulla sintassi JSON è corretta?",
+    "options": [
+      "Le chiavi devono essere racchiuse tra virgolette doppie.",
+      "Le stringhe possono usare sia apici singoli che doppi.",
+      "Una virgola finale dopo l'ultimo elemento è ammessa.",
+      "Il formato supporta funzioni e date native."
+    ],
+    "correctIndex": 0,
+    "explanation": "Lo standard JSON impone le virgolette doppie per chiavi e stringhe e non ammette virgole finali né funzioni."
+  },
+  {
+    "topic": "AJAX, JSON e Fetch API",
+    "text": "Cosa fa il metodo JSON.stringify()?",
+    "options": [
+      "Converte una stringa JSON in un oggetto JavaScript.",
+      "Converte un oggetto JavaScript in una stringa JSON.",
+      "Valida la sintassi di una stringa JSON.",
+      "Esegue il parsing sicuro di una stringa JSON."
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.stringify() serializza un valore JavaScript in una stringa conforme allo standard JSON, pronta per essere trasmessa o salvata."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Quale tra queste è uno svantaggio di una Single Page Application?",
+    "options": [
+      "Navigazione fluida, senza ricaricare la pagina.",
+      "I motori di ricerca fanno più fatica a leggere i contenuti.",
+      "Dopo l'avvio col server viaggiano solo dati JSON.",
+      "La stessa API può servire sia la web app che un'app mobile."
+    ],
+    "correctIndex": 1,
+    "explanation": "Le SPA richiedono un bundle JavaScript iniziale più pesante e indicizzano peggio. Le altre tre sono vantaggi."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Un form React accetta solo quantità tra 1 e 10. Un utente modifica il codice nel browser e invia quantità = -50. Cosa succede?",
+    "options": [
+      "Il browser rifiuta di inviare la richiesta.",
+      "React blocca comunque il valore.",
+      "La richiesta fallisce perché il JSON non è valido.",
+      "Dipende dal server: se non ricontrolla il valore, l'ordine con -50 viene accettato."
+    ],
+    "correctIndex": 3,
+    "explanation": "Ogni validazione lato client può essere aggirata modificando il codice nel browser o inviando richieste dirette. La validazione lato server è indispensabile."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Quale è il primo passo quando si apre la pagina React semplice.html?",
+    "options": [
+      "Il browser riceve l'HTML con il div root vuoto.",
+      "Babel traduce il JSX in JavaScript.",
+      "createRoot affida il div a React.",
+      "root.render disegna il paragrafo nel div."
+    ],
+    "correctIndex": 0,
+    "explanation": "La sequenza completa è: HTML con div vuoto, traduzione del JSX da parte di Babel, createRoot che aggancia il nodo, render che monta il contenuto."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "In cosa traduce Babel la riga <h1>Ciao</h1>?",
+    "options": [
+      "document.createElement('h1')",
+      "element.innerHTML = '<h1>Ciao</h1>'",
+      "Resta invariata: il browser la capisce già, non serve Babel.",
+      "React.createElement('h1', {}, 'Ciao')"
+    ],
+    "correctIndex": 3,
+    "explanation": "Babel converte il JSX in chiamate a React.createElement(), indicando tipo di tag, props e contenuto figlio."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Dato const nome = 'Anna'; quale espressione NON si può scrivere tra { } in JSX?",
+    "options": [
+      "{if (nome) { 'Ciao' }}",
+      "{nome.toUpperCase()}",
+      "{2 + 2}",
+      "{nome ? 'Ciao ' + nome : 'Ciao ospite'}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le graffe in JSX accettano solo espressioni che producono un valore. Un costrutto come if è un'istruzione e causa un errore di sintassi."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Quale di questi elementi NON viene usato da Google per il ranking?",
+    "options": [
+      "Il tag <title>",
+      "L'uso di HTTPS",
+      "Il meta tag keywords",
+      "La velocità della pagina"
+    ],
+    "correctIndex": 2,
+    "explanation": "Google non considera il meta tag keywords nel posizionamento. Valuta invece titolo, HTTPS e prestazioni."
+  },
+  {
+    "topic": "React, Architetture Web (SPA) e SEO",
+    "text": "Una startup deve lanciare in 2 mesi un'app per prenotare campi da padel, con budget minimo, funzionante su iPhone, Android e PC. Quale scelta va esclusa?",
+    "options": [
+      "Sito responsive",
+      "PWA",
+      "App cross-platform (React Native, Flutter)",
+      "Due app native separate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Due app native separate richiedono più tempo e budget. Sito responsive, PWA e app cross-platform usano una sola codebase."
+  }
+]

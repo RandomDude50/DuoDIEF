@@ -1,14 +1,16 @@
 {
-  "name": "quizduel",
+  "name": "duodief",
   "version": "1.0.0",
   "description": "Quiz multiplayer in tempo reale in stile Kahoot semplificato, con ELO",
   "main": "server/index.js",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.9"
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
-    "test:e2e": "node test/e2e.js"
+    "test:e2e": "node test/e2e.js",
+    "admin": "node --env-file-if-exists=.env server/make-admin.js",
+    "import": "node --env-file-if-exists=.env server/import-questions.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

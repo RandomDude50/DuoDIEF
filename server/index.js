@@ -33,7 +33,7 @@ const io = new Server(server);
 attach(io);
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`QuizDuel in ascolto su http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`DuoDIEF in ascolto su http://localhost:${PORT}`));
 
 // Chiusura ordinata: chiude le connessioni e il DB, così SQLite non resta con transazioni a metà.
 function shutdown(signal) {

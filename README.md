@@ -1,4 +1,4 @@
-# QuizDuel
+# DuoDIEF
 
 Quiz multiplayer in tempo reale, in stile Kahoot semplificato, con classifica ELO.
 
@@ -14,7 +14,7 @@ Quiz multiplayer in tempo reale, in stile Kahoot semplificato, con classifica EL
 
 ## Requisiti
 
-- Node.js 18 o superiore
+- Node.js 22.9 o superiore
 - Strumenti di build per `better-sqlite3` (Python 3 e compilatore C/C++)
 
 ## Avvio
@@ -65,7 +65,7 @@ Avvia il server e verifica una partita completa a 2 giocatori, i permessi admin 
 ## Struttura del progetto
 
 ```
-quizduel/
+duodief/
 ├── server/
 │   ├── index.js       # Entry point: Express + Socket.IO
 │   ├── routes.js      # API REST: auth, profilo, topic, classifica, admin
@@ -83,4 +83,4 @@ quizduel/
 ├── schema.sql         # Schema del database
 ├── package.json
 └── package-lock.json  # Versioni esatte delle dipendenze (committalo)
-```# DuoDIEF
+```

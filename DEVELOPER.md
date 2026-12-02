@@ -1,6 +1,6 @@
 # Guida per lo sviluppatore
 
-Note operative per lavorare su QuizDuel in locale e per il deploy sulla VPS.
+Note operative per lavorare su DuoDIEF in locale e per il deploy sulla VPS.
 
 ## 1. Configurazione e segreti
 
@@ -76,7 +76,7 @@ cp .env.example .env     # poi compila JWT_SECRET
 npm start
 ```
 
-Il server stampa `QuizDuel in ascolto su http://localhost:3000`. Per evitare di creare il `.env` in locale puoi anche passare le variabili inline:
+Il server stampa `DuoDIEF in ascolto su http://localhost:3000`. Per evitare di creare il `.env` in locale puoi anche passare le variabili inline:
 
 ```bash
 JWT_SECRET=dev NODE_ENV=development npm start

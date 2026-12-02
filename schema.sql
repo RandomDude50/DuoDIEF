@@ -1,4 +1,4 @@
--- QuizDuel: schema database (SQLite). Per PostgreSQL: INTEGER PRIMARY KEY AUTOINCREMENT -> SERIAL/IDENTITY,
+-- DuoDIEF: schema database (SQLite). Per PostgreSQL: INTEGER PRIMARY KEY AUTOINCREMENT -> SERIAL/IDENTITY,
 -- TEXT JSON -> JSONB, datetime('now') -> now().
 
 CREATE TABLE IF NOT EXISTS users (

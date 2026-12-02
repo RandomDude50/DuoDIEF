@@ -8,7 +8,7 @@ const Database = require('better-sqlite3');
 const { io } = require('socket.io-client');
 
 const PORT = 3900 + Math.floor(Math.random() * 90);
-const DB_PATH = path.join(os.tmpdir(), `quizduel-test-${process.pid}.db`);
+const DB_PATH = path.join(os.tmpdir(), `duodief-test-${process.pid}.db`);
 const BASE = `http://localhost:${PORT}`;
 
 const post = (p, body, token) => fetch(BASE + '/api' + p, {
