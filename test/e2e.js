@@ -1,4 +1,5 @@
 // Test end-to-end: avvia il server, due giocatori fanno una partita completa via REST + Socket.IO.
+<<<<<<< HEAD
 const { spawn } = require('child_process');
 const path = require('path');
 const os = require('os');
@@ -6,6 +7,15 @@ const fs = require('fs');
 const assert = require('assert');
 const Database = require('better-sqlite3');
 const { io } = require('socket.io-client');
+=======
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import assert from 'node:assert';
+import Database from 'better-sqlite3';
+import { io } from 'socket.io-client';
+>>>>>>> 6b9c8a9 (fine-tuning)
 
 const PORT = 3900 + Math.floor(Math.random() * 90);
 const DB_PATH = path.join(os.tmpdir(), `duodief-test-${process.pid}.db`);
@@ -17,7 +27,11 @@ const post = (p, body, token) => fetch(BASE + '/api' + p, {
 const get = (p, token) => fetch(BASE + '/api' + p, { headers: { Authorization: 'Bearer ' + token } }).then(async r => ({ status: r.status, body: await r.json() }));
 
 async function main() {
+<<<<<<< HEAD
   const server = spawn('node', [path.join(__dirname, '..', 'server', 'index.js')], {
+=======
+  const server = spawn('node', [path.join(import.meta.dirname, '..', 'server', 'index.js')], {
+>>>>>>> 6b9c8a9 (fine-tuning)
     env: { ...process.env, PORT, DB_PATH, REVEAL_MS: '200', JWT_SECRET: 'test' }, stdio: ['ignore', 'pipe', 'inherit']
   });
   await new Promise(res => server.stdout.on('data', d => String(d).includes('in ascolto') && res()));

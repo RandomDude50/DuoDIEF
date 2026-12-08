@@ -1,3 +1,7 @@
 node_modules
+<<<<<<< HEAD
+=======
+client/dist
+>>>>>>> 6b9c8a9 (fine-tuning)
 quiz.db*
 .env

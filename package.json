@@ -1,5 +1,6 @@
 {
   "name": "duodief",
+<<<<<<< HEAD
   "version": "1.0.0",
   "description": "Quiz multiplayer in tempo reale in stile Kahoot semplificato, con ELO",
   "main": "server/index.js",
@@ -8,6 +9,20 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
+=======
+  "version": "2.0.0",
+  "description": "Quiz multiplayer in tempo reale in stile Kahoot semplificato, con ELO",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "vite",
+    "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
+>>>>>>> 6b9c8a9 (fine-tuning)
     "test:e2e": "node test/e2e.js",
     "admin": "node --env-file-if-exists=.env server/make-admin.js",
     "import": "node --env-file-if-exists=.env server/import-questions.js"
@@ -15,11 +30,25 @@
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^11.3.0",
+<<<<<<< HEAD
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "socket.io": "^4.7.5"
   },
   "devDependencies": {
     "socket.io-client": "^4.7.5"
+=======
+    "canvas-confetti": "1.6.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+>>>>>>> 6b9c8a9 (fine-tuning)
   }
 }

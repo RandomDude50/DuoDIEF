@@ -51,7 +51,11 @@ const DATA = {
   ]
 };
 
+<<<<<<< HEAD
 module.exports = function seed(db) {
+=======
+export function seed(db) {
+>>>>>>> 6b9c8a9 (fine-tuning)
   const count = db.prepare('SELECT COUNT(*) AS c FROM topics').get().c;
   if (count > 0) return;
   const insTopic = db.prepare('INSERT INTO topics (name) VALUES (?)');
