@@ -2,7 +2,7 @@
 
 Quiz multiplayer in tempo reale, in stile Kahoot semplificato, con classifica ELO.
 
-<<<<<<< HEAD
+HEAD
 =======
 **Stack:** React (compilato con Vite) · Node.js con Express e Socket.IO · SQLite. L'architettura è spiegata in [DOC.md](DOC.md).
 
@@ -89,7 +89,7 @@ Un admin vede il pulsante **⚙ Admin** nell'header e può:
 
 **Eliminare** non cancella mai i dati: imposta `active = 0`. Una domanda eliminata non viene più sorteggiata, un topic eliminato non compare più tra quelli giocabili, ma le partite passate restano consultabili. Le modifiche valgono solo per le partite iniziate dopo il salvataggio.
 
-<<<<<<< HEAD
+HEAD
 =======
 ## Importare domande
 
