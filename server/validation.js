@@ -3,6 +3,7 @@ import { OPTIONS_COUNT } from '../shared/constants.js';
 
 /** Restituisce il messaggio di errore, oppure null se i dati sono validi. */
 export function checkSignup({ username, email, password }) {
+  if ([username, email, password].some(v => typeof v !== 'string')) return 'Dati non validi';
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return 'Username: 3-20 caratteri (lettere, numeri, _)';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Email non valida';
   if (password.length < 6) return 'La password deve avere almeno 6 caratteri';

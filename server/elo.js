@@ -37,8 +37,4 @@ function computeEloChanges(players) {
   return out;
 }
 
-<<<<<<< HEAD
-module.exports = { computeEloChanges, expected, K, KP };
-=======
 export { computeEloChanges, expected, K, KP };
->>>>>>> 6b9c8a9 (fine-tuning)
