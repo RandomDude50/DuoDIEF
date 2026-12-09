@@ -61,10 +61,14 @@ export default function App() {
   };
 
   // ---------- Navigazione: prima si caricano i dati, poi si cambia vista ----------
-  const goHome = async () => {
+  const loadHome = async () => {
     const [me, topics] = await Promise.all([api('/me'), api('/topics')]);
     setUser(me.user);
     setHome({ me, topics });
+  };
+
+  const goHome = async () => {
+    await loadHome();
     setView('home');
   };
 
@@ -115,6 +119,16 @@ export default function App() {
       if (err.message === UNAUTHORIZED) logout();
     },
     [EVENTS.ROOM_STATE]: next => {
+      if (!next) { // il server dice che non siamo (più) in nessuna stanza
+        if (!roomRef.current) return;
+        updateRoom(null);
+        dispatch({ type: 'reset' });
+        showToast('La stanza non è più disponibile');
+        // Si cambia vista subito: se il server si sta riavviando il caricamento può fallire
+        setView('home');
+        loadHome().catch(err => showToast(err.message));
+        return;
+      }
       const wasPlaying = roomRef.current?.status === ROOM_STATUS.PLAYING;
       updateRoom(next);
       if (next.status === ROOM_STATUS.LOBBY) setView('lobby');
@@ -155,7 +169,10 @@ export default function App() {
   // All'avvio e dopo il login
   useEffect(() => {
     if (!session) return;
-    goHome().catch(err => (err.status === 401 ? logout() : showToast(err.message)));
+    loadHome()
+      // Se nel frattempo il socket ci ha riportati in una stanza, si resta lì
+      .then(() => { if (!roomRef.current) setView('home'); })
+      .catch(err => (err.status === 401 ? logout() : showToast(err.message)));
   }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const showHeader = view !== null && view !== 'auth';
