@@ -5,22 +5,30 @@ import {
 } from '../../shared/constants.js';
 import { db } from '../db.js';
 import { verifyToken } from '../auth.js';
-import { addSocket, removeSocket, isOnline, emitToUser } from './presence.js';
+import { addSocket, removeSocket, isOnline, socketsOf, emitToUser } from './presence.js';
 import { createRoom, findRoom, findRoomOfUser } from './room-store.js';
 
 const fail = error => ({ error });
 const OK = { ok: true };
+const NO_QUESTIONS = 'Nessuna domanda disponibile in questo topic';
+
+const countQuestions = topicId =>
+  db.prepare('SELECT COUNT(*) AS n FROM questions WHERE topic_id = ? AND active = 1').get(topicId).n;
 
 const clamp = (n, { min, max }) => Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
 
 // La stanza a cui è collegata questa socket
 const roomOf = socket => findRoom(socket.data.roomCode);
 
-function leaveRoom(socket) {
-  const room = roomOf(socket);
-  if (!room) return;
-  room.removePlayer(socket.data.user.id);
-  room.detach(socket);
+// Toglie l'utente dalla stanza e scollega tutte le sue schede.
+// Le schede diverse da quella che ha fatto la richiesta vengono avvisate con uno stato nullo.
+function removeFromRoom(room, userId, requester) {
+  room.removePlayer(userId);
+  for (const socket of socketsOf(userId)) {
+    if (socket.data.roomCode !== room.code) continue;
+    room.detach(socket);
+    if (socket !== requester) socket.emit(EVENTS.ROOM_STATE, null);
+  }
   if (room.players.size === 0) return room.destroy();
   room.broadcastState();
 }
@@ -30,17 +38,19 @@ function leavePreviousRoom(socket) {
   const previous = findRoomOfUser(socket.data.user.id);
   if (!previous) return null;
   if (previous.status === ROOM_STATUS.PLAYING) return fail('Sei già in una partita in corso');
-  leaveRoom(socket);
+  removeFromRoom(previous, socket.data.user.id, socket);
   return null;
 }
 
-// Riconnessione: l'utente era già in una stanza (altra scheda o partita in corso)
+// Connessione o riconnessione: se l'utente è in una stanza (altra scheda, partita in corso) lo si riaggancia,
+// altrimenti riceve uno stato nullo, così un client rimasto su una stanza chiusa torna alla home.
 function resumeRoom(socket) {
-  const room = findRoomOfUser(socket.data.user.id);
-  if (!room) return;
+  const { id } = socket.data.user;
+  const room = findRoomOfUser(id);
+  if (!room) return socket.emit(EVENTS.ROOM_STATE, null);
   room.attach(socket);
   socket.emit(EVENTS.ROOM_STATE, room.publicState());
-  if (room.isQuestionOpen()) socket.emit(EVENTS.GAME_QUESTION, room.questionPayload());
+  if (room.isQuestionOpen()) socket.emit(EVENTS.GAME_QUESTION, room.resumePayload(id));
   room.broadcastState();
 }
 
@@ -50,8 +60,8 @@ function handleCreate(io, socket, options) {
 
   const topic = db.prepare('SELECT id, name FROM topics WHERE id = ? AND active = 1').get(Number(options.topicId));
   if (!topic) return fail('Topic non valido');
-  const { available } = db.prepare('SELECT COUNT(*) AS available FROM questions WHERE topic_id = ? AND active = 1').get(topic.id);
-  if (available === 0) return fail('Nessuna domanda disponibile in questo topic');
+  const available = countQuestions(topic.id);
+  if (available === 0) return fail(NO_QUESTIONS);
 
   const { user } = socket.data;
   const room = createRoom({
@@ -107,23 +117,28 @@ function handleStart(socket) {
   if (room?.status !== ROOM_STATUS.LOBBY) return fail('Nessuna lobby attiva');
   if (room.hostId !== socket.data.user.id) return fail('Solo l\'host può avviare');
   if (room.players.size < MIN_PLAYERS) return fail(`Servono almeno ${MIN_PLAYERS} giocatori`);
+  // Le domande potrebbero essere state eliminate mentre la lobby era aperta
+  if (countQuestions(room.topic.id) === 0) return fail(NO_QUESTIONS);
   room.start();
   return OK;
 }
 
 function handleLeave(socket) {
-  if (roomOf(socket)?.status === ROOM_STATUS.PLAYING) return fail('Partita in corso');
-  leaveRoom(socket);
+  const room = roomOf(socket);
+  if (room?.status === ROOM_STATUS.PLAYING) return fail('Partita in corso');
+  if (room) removeFromRoom(room, socket.data.user.id, socket);
   return OK;
 }
 
 function handleDisconnect(socket) {
   const { id } = socket.data.user;
   removeSocket(id, socket);
-  const room = roomOf(socket);
-  if (!room || isOnline(id)) return; // nessuna stanza, oppure un'altra scheda è ancora aperta
+  if (isOnline(id)) return; // un'altra scheda è ancora aperta
+  // Si cerca per utente: la scheda chiusa per ultima può non essere quella collegata alla stanza
+  const room = findRoomOfUser(id);
+  if (!room) return;
 
-  if (room.status === ROOM_STATUS.LOBBY) return leaveRoom(socket);
+  if (room.status === ROOM_STATUS.LOBBY) return removeFromRoom(room, id);
   if (room.status === ROOM_STATUS.PLAYING) {
     if (room.connectedPlayers().length === 0) return room.destroy();
     room.broadcastState();
@@ -144,8 +159,18 @@ export function attachGame(io) {
     resumeRoom(socket);
 
     // Registra un evento "richiesta/risposta": il risultato del gestore va alla callback del client
+    // I dati arrivano dal client e possono avere qualsiasi forma: un errore non deve fermare il server
     const onRequest = (event, handler) => {
-      socket.on(event, (options = {}, reply = () => {}) => reply(handler(options)));
+      socket.on(event, (options, reply) => {
+        let result;
+        try {
+          result = handler(options ?? {});
+        } catch (err) {
+          console.error(`Errore su ${event}:`, err.message);
+          result = fail('Richiesta non valida');
+        }
+        if (typeof reply === 'function') reply(result);
+      });
     };
     onRequest(EVENTS.ROOM_CREATE, options => handleCreate(io, socket, options));
     onRequest(EVENTS.ROOM_JOIN, options => handleJoin(socket, options));
@@ -153,7 +178,7 @@ export function attachGame(io) {
     onRequest(EVENTS.ROOM_START, () => handleStart(socket));
     onRequest(EVENTS.ROOM_LEAVE, () => handleLeave(socket));
 
-    socket.on(EVENTS.ANSWER, ({ index } = {}) => roomOf(socket)?.answer(socket.data.user.id, index));
+    socket.on(EVENTS.ANSWER, payload => roomOf(socket)?.answer(socket.data.user.id, payload?.index));
     socket.on('disconnect', () => handleDisconnect(socket));
   });
 }

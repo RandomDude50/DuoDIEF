@@ -114,6 +114,16 @@ export class Room {
     };
   }
 
+  // Per chi si riconnette: la domanda aperta più la risposta già data e il punteggio
+  resumePayload(userId) {
+    const player = this.players.get(userId);
+    return {
+      ...this.questionPayload(),
+      chosenIndex: player.answers[this.qIndex]?.chosenIndex ?? null,
+      score: player.score
+    };
+  }
+
   answer(userId, index) {
     if (!this.isQuestionOpen()) return;
     const player = this.players.get(userId);
