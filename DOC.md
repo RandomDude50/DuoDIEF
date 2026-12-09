@@ -127,8 +127,8 @@ Dal server al client.
 
 | Evento | Quando |
 |---|---|
-| `room:state` | cambia la stanza (giocatori, stato) |
-| `game:question` | nuovo turno, senza la risposta corretta |
+| `room:state` | cambia la stanza (giocatori, stato); `null` se non si è più in nessuna stanza |
+| `game:question` | nuovo turno, senza la risposta corretta; dopo una riconnessione include `chosenIndex` e `score` |
 | `game:answered` | qualcuno ha risposto: `{ answered, total }` |
 | `game:reveal` | tutti hanno risposto o il tempo è scaduto |
 | `game:over` | fine partita, con i risultati personali |
@@ -146,7 +146,7 @@ room:create ──► lobby ──► room:start ──► ┌─► game:questi
                                salvataggio + ELO ──► game:over
 ```
 
-Se un giocatore si disconnette in lobby esce dalla stanza. Durante la partita resta iscritto e, se si ricollega, riceve la domanda in corso.
+Un giocatore che chiude tutte le sue schede in lobby esce dalla stanza. Durante la partita resta iscritto e, se si ricollega, ritrova la domanda in corso, la risposta già data e il punteggio. Se nel frattempo la partita è finita, torna alla home.
 
 ## 8. Database
 
@@ -158,20 +158,22 @@ Domande e topic non si cancellano mai: `active = 0`, così lo storico resta legg
 
 **Struttura:** client riscritto in React; Tailwind via CDN e `<style>` sostituiti da `styles.css`; librerie incluse nella build; server in moduli ES e diviso per responsabilità; serve `npm run build`; Node 22.12 o superiore.
 
-**Comportamento:** stesse API, stessi eventi, stesse schermate. Le uniche differenze note:
+**Comportamento:** stesse API, stessi eventi, stesse schermate. Le differenze note, oltre alle correzioni della sezione 10:
 
 - Dopo un ricaricamento seguito da logout, la vecchia versione mostrava il campo Email anche nel form di accesso. Ora non compare.
 - Rimosso l'evento `room:closed`: il server non lo inviava mai.
 - Il messaggio di errore per `JWT_SECRET` mancante rimanda al README (il file `.env.example` non esiste più).
 
-## 10. Problemi noti (presenti anche nella versione precedente)
+## 10. Errori corretti (presenti anche nella versione precedente)
 
-Lasciati invariati per non cambiare il comportamento.
-
-| Problema | Effetto | Correzione possibile |
-|---|---|---|
-| Un client invia `null` come dati di un evento socket (es. `room:create`) | Il processo Node termina | In `game/socket.js` usare `options ?? {}` |
-| Un admin elimina tutte le domande di un topic mentre c'è una lobby, poi l'host avvia | Il processo Node termina | In `handleStart` rifiutare l'avvio se non ci sono domande attive |
-| Dopo aver eliminato il topic aperto, il pannello domande resta visibile | "Salva" non fa nulla | In `useQuizAdmin` azzerare `title` e `questions` |
+| Problema | Correzione |
+|---|---|
+| Dati socket malformati (es. `null`) terminavano il processo Node | `game/socket.js` intercetta l'errore e risponde "Richiesta non valida" |
+| Avviare una lobby il cui topic era rimasto senza domande terminava il processo | L'avvio viene rifiutato con un messaggio |
+| Con più schede aperte potevano restare lobby fantasma | La stanza si cerca per utente; le altre schede vengono avvisate |
+| Chi si ricollegava dopo la fine della partita restava bloccato sulla domanda | Il server invia `room:state` nullo e il client torna alla home |
+| Dopo una riconnessione la risposta data e il punteggio sembravano persi | Il server li rimanda con la domanda in corso |
+| Dopo aver eliminato il topic aperto, il pannello domande restava visibile | Il pannello si chiude |
+| Login o registrazione con campi non testuali davano errore 500 | Ora rispondono 401 o 400 |
 
 **Test:** `test/e2e.js` copre server e protocollo, non l'interfaccia.

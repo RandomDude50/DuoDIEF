@@ -2,11 +2,8 @@
 
 Quiz multiplayer in tempo reale, in stile Kahoot semplificato, con classifica ELO.
 
-HEAD
-=======
-**Stack:** React (compilato con Vite) · Node.js con Express e Socket.IO · SQLite. L'architettura è spiegata in [DOC.md](DOC.md).
+**Stack:** React (compilato con Vite) · Node.js con Express e Socket.IO · SQLite. L'architettura è spiegata in [DOC.md](DOC.md), le note operative (configurazione, database, debug) in [DEVELOPER.md](DEVELOPER.md).
 
->>>>>>> 6b9c8a9 (fine-tuning)
 ## Funzionalità
 
 - **Account:** registrazione e login (email o username), profilo con ELO, vittorie, sconfitte e accuratezza.
@@ -19,23 +16,13 @@ HEAD
 
 ## Requisiti
 
-<<<<<<< HEAD
-- Node.js 22.9 o superiore
-=======
 - Node.js 22.12 o superiore
->>>>>>> 6b9c8a9 (fine-tuning)
 - Strumenti di build per `better-sqlite3` (Python 3 e compilatore C/C++)
 
 ## Avvio
 
 ```bash
 npm install
-<<<<<<< HEAD
-JWT_SECRET=una-stringa-segreta npm start
-```
-
-Apri `http://localhost:3000`. Un modello di configurazione è in `.env.example`.
-=======
 npm run build                          # compila il client React in client/dist
 JWT_SECRET=una-stringa-segreta npm start
 ```
@@ -44,12 +31,14 @@ Apri `http://localhost:3000`.
 
 Dopo ogni modifica al client (o dopo un `git pull`) va rieseguito `npm run build`.
 
-In alternativa alle variabili inline, crea un file `.env` nella radice del progetto:
+In alternativa alle variabili inline, crea un file `.env` nella radice del progetto (`npm start` lo legge da solo):
 
 ```
 NODE_ENV=production
 JWT_SECRET=una-stringa-segreta
 ```
+
+Come generare un segreto robusto: [DEVELOPER.md](DEVELOPER.md#jwt_secret).
 
 ### Sviluppo
 
@@ -59,7 +48,6 @@ Due terminali: il server Node si riavvia da solo, Vite aggiorna il browser a ogn
 npm run dev:server    # API e Socket.IO sulla porta 3000
 npm run dev           # interfaccia su http://localhost:5173
 ```
->>>>>>> 6b9c8a9 (fine-tuning)
 
 Stato del servizio: `GET /health` risponde `{"status":"ok"}` se il database è raggiungibile.
 
@@ -78,8 +66,8 @@ Variabili d'ambiente opzionali:
 Un account diventa admin da terminale, con il suo username:
 
 ```bash
-node server/make-admin.js alice            # promuove ad admin
-node server/make-admin.js alice --revoke   # riporta a utente normale
+npm run admin -- alice            # promuove ad admin
+npm run admin -- alice --revoke   # riporta a utente normale
 ```
 
 Un admin vede il pulsante **⚙ Admin** nell'header e può:
@@ -89,48 +77,30 @@ Un admin vede il pulsante **⚙ Admin** nell'header e può:
 
 **Eliminare** non cancella mai i dati: imposta `active = 0`. Una domanda eliminata non viene più sorteggiata, un topic eliminato non compare più tra quelli giocabili, ma le partite passate restano consultabili. Le modifiche valgono solo per le partite iniziate dopo il salvataggio.
 
-HEAD
-=======
 ## Importare domande
 
 ```bash
 npm run import -- data/domande-demo.json
 ```
 
-Lo script si può rilanciare: le domande già presenti vengono saltate.
+Lo script si può rilanciare: le domande già presenti vengono saltate. Ogni voce del file ha questa forma:
 
->>>>>>> 6b9c8a9 (fine-tuning)
+```json
+{ "topic": "Storia", "text": "…?", "options": ["A", "B", "C", "D"], "correctIndex": 0, "explanation": "facoltativa" }
+```
+
 ## Test
 
 ```bash
 npm run test:e2e
 ```
 
-Avvia il server e verifica una partita completa a 2 giocatori, i permessi admin e il soft delete.
+Avvia un server di prova (database temporaneo) e verifica una partita completa a 2 giocatori, i permessi admin, il soft delete, i dati malformati e le riconnessioni.
 
 ## Struttura del progetto
 
 ```
 duodief/
-<<<<<<< HEAD
-├── server/
-│   ├── index.js       # Entry point: Express + Socket.IO
-│   ├── routes.js      # API REST: auth, profilo, topic, classifica, admin
-│   ├── game.js        # Logica delle stanze e della partita in tempo reale
-│   ├── elo.js         # Calcolo della variazione ELO
-│   ├── matchData.js   # Payload dei risultati di una partita
-│   ├── db.js          # Connessione SQLite, schema e migrazioni
-│   ├── seed.js        # Domande iniziali (solo se il DB è vuoto)
-│   └── make-admin.js  # Promuove o revoca un admin da terminale
-├── public/
-│   ├── index.html     # Struttura e stile dell'interfaccia
-│   └── app.js         # Logica del client (viste, socket, audio, gestione quiz)
-├── test/
-│   └── e2e.js         # Test end-to-end
-├── schema.sql         # Schema del database
-├── package.json
-└── package-lock.json  # Versioni esatte delle dipendenze (committalo)
-=======
 ├── client/              # Interfaccia React
 │   ├── index.html
 │   └── src/
@@ -149,6 +119,8 @@ duodief/
 ├── data/                # Domande importabili
 ├── test/e2e.js          # Test end-to-end
 ├── schema.sql           # Schema del database
-└── vite.config.js
->>>>>>> 6b9c8a9 (fine-tuning)
+├── vite.config.js
+├── README.md
+├── DEVELOPER.md         # Note operative
+└── DOC.md               # Architettura
 ```
