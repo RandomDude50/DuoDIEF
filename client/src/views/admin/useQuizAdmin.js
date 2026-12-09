@@ -82,10 +82,13 @@ export function useQuizAdmin(visit) {
       run(async () => {
         await api(`/admin/topics/${topic.id}`, { method: 'DELETE' });
         notify('Topic eliminato');
-        // Se era quello aperto si toglie l'evidenziazione; il pannello domande resta com'è
-        const next = topic.id === selectedId ? null : selectedId;
-        setSelectedId(next);
-        await reload(next);
+        if (topic.id !== selectedId) return reload(selectedId);
+        // Era quello aperto: si chiude anche il pannello delle domande
+        setSelectedId(null);
+        setTitle(null);
+        setQuestions([]);
+        setEditor(null);
+        await loadTopics();
       });
     },
 
