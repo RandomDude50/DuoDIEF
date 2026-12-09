@@ -24,6 +24,9 @@ authRouter.post('/signup', (req, res) => {
 
 authRouter.post('/login', (req, res) => {
   const { identifier = '', password = '' } = req.body || {};
+  if (typeof identifier !== 'string' || typeof password !== 'string') {
+    return res.status(401).json({ error: 'Credenziali errate' });
+  }
   const user = db.prepare('SELECT * FROM users WHERE username = ? OR email = ?').get(identifier, identifier);
   if (!user || !bcrypt.compareSync(password, user.password_hash)) {
     return res.status(401).json({ error: 'Credenziali errate' });
