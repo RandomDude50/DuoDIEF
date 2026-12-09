@@ -13,7 +13,14 @@ const INITIAL = {
 function gameReducer(state, action) {
   switch (action.type) {
     case 'question':
-      return { ...INITIAL, score: state.score, question: action.question, deadline: Date.now() + action.question.remainingMs };
+      return {
+        ...INITIAL,
+        // chosenIndex e score arrivano solo dopo una riconnessione
+        chosen: action.question.chosenIndex ?? null,
+        score: action.question.score ?? state.score,
+        question: action.question,
+        deadline: Date.now() + action.question.remainingMs
+      };
     case 'choose':
       return { ...state, chosen: action.index };
     case 'answered':
