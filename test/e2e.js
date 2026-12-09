@@ -1,13 +1,4 @@
 // Test end-to-end: avvia il server, due giocatori fanno una partita completa via REST + Socket.IO.
-<<<<<<< HEAD
-const { spawn } = require('child_process');
-const path = require('path');
-const os = require('os');
-const fs = require('fs');
-const assert = require('assert');
-const Database = require('better-sqlite3');
-const { io } = require('socket.io-client');
-=======
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
@@ -15,7 +6,6 @@ import fs from 'node:fs';
 import assert from 'node:assert';
 import Database from 'better-sqlite3';
 import { io } from 'socket.io-client';
->>>>>>> 6b9c8a9 (fine-tuning)
 
 const PORT = 3900 + Math.floor(Math.random() * 90);
 const DB_PATH = path.join(os.tmpdir(), `duodief-test-${process.pid}.db`);
@@ -27,11 +17,7 @@ const post = (p, body, token) => fetch(BASE + '/api' + p, {
 const get = (p, token) => fetch(BASE + '/api' + p, { headers: { Authorization: 'Bearer ' + token } }).then(async r => ({ status: r.status, body: await r.json() }));
 
 async function main() {
-<<<<<<< HEAD
-  const server = spawn('node', [path.join(__dirname, '..', 'server', 'index.js')], {
-=======
   const server = spawn('node', [path.join(import.meta.dirname, '..', 'server', 'index.js')], {
->>>>>>> 6b9c8a9 (fine-tuning)
     env: { ...process.env, PORT, DB_PATH, REVEAL_MS: '200', JWT_SECRET: 'test' }, stdio: ['ignore', 'pipe', 'inherit']
   });
   await new Promise(res => server.stdout.on('data', d => String(d).includes('in ascolto') && res()));
@@ -137,7 +123,7 @@ async function main() {
     sockets.push(xa, xb);
     const seen = [];
     xa.on('game:question', q => { seen.push(q.text); xa.emit('answer', { index: 0 }); });
-    xb.on('game:question', q => xb.emit('answer', { index: 0 }));
+    xb.on('game:question', () => xb.emit('answer', { index: 0 }));
     const overSoft = [xa, xb].map(s => new Promise(r => s.once('game:over', r)));
     await emit(xa, 'room:leave', {});
     const cr = await emit(xa, 'room:create', { topicId: t.id, nQuestions: 3, timeLimit: 5 });
@@ -156,13 +142,84 @@ async function main() {
     assert.strictEqual(rejected.error, 'Topic non valido', 'topic eliminato non giocabile');
     const hist = (await get('/me', b.token)).body.history;
     assert(hist.length >= 2, 'storico ancora leggibile');
-    assert((await get('/matches/' + hist[0].matchId, b.token)).status, 200);
+    assert.strictEqual((await get('/matches/' + hist[0].matchId, b.token)).status, 200);
     console.log('✓ soft delete topic: nascosto ai giocatori, storico intatto');
 
     // Ripristino
     assert.strictEqual((await adminPatch('/admin/topics/' + t.id, { active: true }, a.token)).status, 200, 'ripristino topic');
     assert(((await get('/topics', a.token)).body).some(x => x.id === t.id), 'topic di nuovo visibile');
     console.log('✓ ripristino topic');
+
+    // ---------- Casi limite ----------
+    const pause = ms => new Promise(r => setTimeout(r, ms));
+    const next = (s, ev) => new Promise((res, rej) => {
+      const timer = setTimeout(() => rej(new Error('evento non ricevuto: ' + ev)), 3000);
+      s.once(ev, payload => { clearTimeout(timer); res(payload); });
+    });
+    // Come emit, ma fallisce invece di restare in attesa se il server non risponde
+    const ask = (s, ev, p) => s.timeout(3000).emitWithAck(ev, p);
+    const closeAll = async () => { sockets.forEach(s => s.close()); sockets.length = 0; await pause(300); };
+    const alive = async () => assert.strictEqual((await fetch(BASE + '/health')).status, 200, 'server ancora attivo');
+
+    await closeAll();
+    const bad = await connect(a.token);
+    for (const [ev, payload] of [['room:create', null], ['room:join', null], ['room:invite', null], ['answer', null],
+      ['room:join', { code: { toString: 1 } }], ['room:create', { topicId: { valueOf: 1, toString: 1 } }]]) bad.emit(ev, payload);
+    bad.emit('room:create', {}, 'non-una-funzione');
+    await pause(300);
+    await alive();
+    assert.strictEqual((await post('/auth/signup', { username: 'carlo', email: 'c@test.it', password: 12345678 })).status, 400, 'password non testuale');
+    assert.strictEqual((await post('/auth/login', { identifier: { x: 1 }, password: 'secret1' })).status, 401, 'identificativo non testuale');
+    console.log('✓ dati malformati: il server resta attivo');
+
+    await closeAll();
+    const empty = (await post('/admin/topics', { name: 'Si Svuota' }, a.token)).body;
+    const only = (await post('/admin/questions', { topicId: empty.id, text: 'Unica?', options: ['A', 'B', 'C', 'D'], correctIndex: 0 }, a.token)).body;
+    let p1 = await connect(a.token), p2 = await connect(b.token);
+    const lobby = await ask(p1, 'room:create', { topicId: empty.id });
+    await ask(p2, 'room:join', { code: lobby.code });
+    await adminDel('/admin/questions/' + only.id, a.token);
+    assert.strictEqual((await ask(p1, 'room:start', {})).error, 'Nessuna domanda disponibile in questo topic');
+    await alive();
+    console.log('✓ avvio senza domande rifiutato');
+
+    await closeAll();
+    const tab1 = await connect(a.token), tab2 = await connect(a.token);
+    p2 = await connect(b.token);
+    const first = await ask(tab1, 'room:create', { topicId: topics[0].id });
+    const closed = next(tab1, 'room:state');
+    await ask(tab2, 'room:create', { topicId: topics[0].id });
+    assert.strictEqual(await closed, null, 'la prima scheda viene avvisata');
+    assert.strictEqual((await ask(p2, 'room:join', { code: first.code })).error, 'Stanza non trovata', 'nessuna lobby fantasma');
+    await closeAll();
+    const idle = await connect(a.token), host = await connect(a.token);
+    const left = await ask(host, 'room:create', { topicId: topics[0].id });
+    host.close(); await pause(200); idle.close(); await pause(200);
+    p2 = await connect(b.token);
+    assert.strictEqual((await ask(p2, 'room:join', { code: left.code })).error, 'Stanza non trovata', 'lobby chiusa con l\'ultima scheda');
+    console.log('✓ più schede: nessuna lobby fantasma');
+
+    await closeAll();
+    p1 = await connect(a.token); p2 = await connect(b.token);
+    const room = await ask(p1, 'room:create', { topicId: topics[0].id, nQuestions: 3, timeLimit: 10 });
+    await ask(p2, 'room:join', { code: room.code });
+    const asked = next(p2, 'game:question');
+    await ask(p1, 'room:start', {});
+    await asked;
+    const counted = next(p2, 'game:answered');
+    p2.emit('answer', { index: 2 });
+    await counted;
+    p2.close(); await pause(200);
+    p2 = io(BASE, { auth: { token: b.token } }); sockets.push(p2);
+    assert.strictEqual((await next(p2, 'game:question')).chosenIndex, 2, 'la risposta data resta dopo la riconnessione');
+    p2.close(); await pause(200);
+    const finished = next(p1, 'game:over');
+    p1.on('game:question', () => p1.emit('answer', { index: 0 }));
+    p1.emit('answer', { index: 0 });
+    await finished;
+    p2 = io(BASE, { auth: { token: b.token } }); sockets.push(p2);
+    assert.strictEqual(await next(p2, 'room:state'), null, 'chi rientra a partita finita viene avvisato');
+    console.log('✓ riconnessione durante e dopo la partita');
 
     console.log('\nTUTTI I TEST SUPERATI');
   } finally {
